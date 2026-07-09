@@ -9,11 +9,14 @@
 ## Установка
 
 ```sh
-brew install --cask --no-quarantine fred01/zed/zed-personal
+brew install --cask fred01/zed/zed-personal
+xattr -dr com.apple.quarantine "/Applications/Zed Dev.app"
 ```
 
-`--no-quarantine` обязателен: сборка подписана ad-hoc и не нотаризована, иначе
-Gatekeeper её заблокирует.
+Второй шаг обязателен: сборка подписана ad-hoc и не нотаризована, поэтому
+Gatekeeper поставит на неё карантин, и `xattr` его снимает. (В старых версиях
+Homebrew был флаг `brew install --cask --no-quarantine`, но в Homebrew 6.x его
+убрали, так что снимаем карантин вручную.)
 
 ## Обновление
 
@@ -21,7 +24,8 @@ Cask использует `version :latest` — `brew upgrade` не увидит
 Чтобы поставить свежую сборку:
 
 ```sh
-brew reinstall --cask --no-quarantine fred01/zed/zed-personal
+brew reinstall --cask fred01/zed/zed-personal
+xattr -dr com.apple.quarantine "/Applications/Zed Dev.app"
 ```
 
 Новые сборки создаются запуском workflow в форке:
